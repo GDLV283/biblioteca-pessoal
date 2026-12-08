@@ -16,8 +16,14 @@ Trabalho Final – Aplicação Mobile com Flutter Este projeto consiste em uma a
 14. Limitações conhecidas;
 15. Link do vídeo: 
 
+Dependencias usadas/baixadas:
+-Para links serem clicaveis: url_launcher
+-Funcionamento de http e html: http e _html
+-Banco de dados NoSQL para persistência local, usando Dart puro: Hive CE (hive_ce e hive_ce_flutter)
+-Mudança de material3 para material_ui
 
-
+CASO ALGUM PROBLEMA USE E REPORTE O RESULTADO DE VOLTA: flutter analyze
+----------------------------------
 Observação: arquivo passou de 25mb em formato .rar
 Parte 1 contem:
 - build
@@ -36,6 +42,7 @@ Parte 1 contem:
 - pubspec.lock
 - pubspec
 - README
+---------
 Parte 2 contem:
 - .dart_tool
 - .idea
