@@ -76,6 +76,7 @@ Trabalho Final – Aplicação desenvolvida com Flutter Este projeto consiste em
   7.5.1 O projeto como utiliza Hive CE, para utilizar uma porta específica no Flutter Web: flutter run -d chrome --web-port [NUMERO DA PORTA QUE DESEJA] (ex.:  flutter run -d chrome --web-port 5000 )
   
   7.5.2 Para executar diretamente no Chrome: flutter run -d chrome
+
 Obs.: recomenda-se usar o mesmo navegador, perfil e endereço durante os testes, pois os dados persistidos no Hive CE para web dependem do armazenamento local do navegador é associado. 
 
 ## 8. Alternativa de acesso a dados escolhida:
