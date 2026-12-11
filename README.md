@@ -14,8 +14,10 @@ Trabalho Final – Aplicação desenvolvida com Flutter Este projeto consiste em
 - Consulta aos detalhes de cada livro ou fanfic cadastrada;
 - Acompanhamento do progresso de leitura;
 - Consulta de estatísticas sobre as leituras cadastradas;
-- Organização das leituras por status ("Não iniciado", "Em andamento", "Abandonado", "Concluído")
+- Organização das leituras por status ("Não iniciado", "Em andamento", "Abandonado", "Concluído")/
 - Identificação automática de leituras abandonadas: leituras que permanecem 1 semana ou mais sem verificação são alteradas para "Abandonado";
+- Solicitação de permissão para envio de notificações pelo navegador;
+- Envio de notificações no navegador de aviso de: conclusão de leitura; retomada de leitura de uma obra abandonada; lembrar o usuário de retomar suas leituras;
 
   
 ## 5. Tecnologias e pacotes utilizados;
@@ -25,7 +27,7 @@ Trabalho Final – Aplicação desenvolvida com Flutter Este projeto consiste em
 - Hive CE (hive_ce)(versão: 2.24.0): persistência local dos dados, logo, é o banco de dados local;
 - Hive CE Flutter (hive_ce_flutter)(versão: 2.6.0): faz integração do Hive CE com Flutter;
 - URL Launcher (url_launcher)(versão: 6.3.3): abrir links externos (usado para fanfics);
-- Notificações locais (flutter_local_notifications)(versão: 23.0.4): notificações locais de aviso de leituras abandonadas.
+- Flutter Local Notifications (flutter_local_notifications)(versão: 23.0.4): pacote utilizado para implementar notificações no navegador, permitindo informar o usuário sobre lembretes de leitura, abandono, retomada e conclusão de leitura de obras.
 
 ## 6. Estrutura do projeto;
 ``````
@@ -65,11 +67,12 @@ Trabalho Final – Aplicação desenvolvida com Flutter Este projeto consiste em
 7.3. Baixe o repositório OU clone o repositório (git clone https://github.com/GDLV283/biblioteca-pessoal)
 7.4. Instale as dependências: flutter pub get
 7.5 Execute o projeto no dispositivo ou emulador disponível: flutter run 
-  7.5.1 O projeto como utiliza Hive CE, para utilizar uma porta/port específica no Flutter Web: flutter run -d chrome --web-port [NUMERO DA PORTA QUE DESEJA] (ex.:  flutter run -d chrome --web-port 5000 )
+  7.5.1 O projeto como utiliza Hive CE, para utilizar uma porta específica no Flutter Web: flutter run -d chrome --web-port [NUMERO DA PORTA QUE DESEJA] (ex.:  flutter run -d chrome --web-port 5000 )
   7.5.2 Para executar diretamente no Chrome: flutter run -d chrome
 Obs.: recomenda-se usar o mesmo navegador, perfil e endereço durante os testes, pois os dados persistidos no Hive CE para web dependem do armazenamento local do navegador é associado. 
 
-## 8. Alternativa de acesso a dados escolhida: O projeto utiliza persistência local por meio do Hive CE. Dessa forma, as operações principais do projeto não dependem de uma API REST ou de conexão com a internet.
+## 8. Alternativa de acesso a dados escolhida:
+- O projeto utiliza persistência local por meio do Hive CE. Dessa forma, as operações principais do projeto não dependem de uma API REST ou de conexão com a internet.
 
 ## 9. Informações sobre a persistência ou API utilizada;
 - A aplicação utiliza o sistema de Boxes (caixas) do Hive CE para armazenar os dados de livros e fanfics. Dessa forma, todos os dados são armazenados localmente e permanecem disponíveis após o encerramento e reabertura do projeto, desde que o armazenamento local não seja apagado pelo usuário ou pelo sistema;
@@ -114,16 +117,30 @@ Obs.: recomenda-se usar o mesmo navegador, perfil e endereço durante os testes,
    
 ## 13. Recurso adicional: finalidade, funcionamento e referências utilizadas;
    13.1 Notificações locais
-    - O projeto utiliza o pacote flutter_local_notifications para a implementação de notificações.
+    - O projeto utiliza o pacote flutter_local_notifications para a implementação o sistema de notificações na versão Web da aplicação; 
+    - As notificações aparecem diretamente pelo navegador, dependendo da compatibilidade do navegador e da autorização concedida pelo usuário de permitir receber notificações. A solicitação de permissão é feita por um botão disponível na tela inicial, permitindo que o usuário escolha se deseja receber as notificações;
+    - As notificações são utilizadas para informar e avisar o usuário sobre diferentes situações relacionadas à alterações no progresso das obras, sendo elas:
+       - Retomada: notificação exibida quando o usuário volta a atualizar o progresso de uma leitura que estava com o status "Abandonado";
+       - Concluída: notificação exibida quando o progresso registrado atinge o total de páginas ou capítulos da obra;
+       - Lembrete de leitura: notificação exibida quando uma leitura permanece por aproximadamente seis dias sem atualização;
+       - Abandonada: notificação exibida quando uma leitura atinge sete dias ou mais sem atualização e tem seu status alterado automaticamente para "Abandonado".
+       
    13.2 Sistema de lembretes e identificação automática de leituras abandonadas
-    - O projeto tem implementado um sistema para acompanhamento de inatividade das leituras cadastradas para ajudar o usuário a lembrar de obras esquecidas ou que parou de acompanhar.
-    - Utiliza DateTime.now() como comparação de data de ultima verificação de cada livro ou fanfic com a data atual. Ex.: uma leitura de um livro com o status de "Em andamento" (está na página 23/240) que está por sete dias ou mais sem atualização de progresso de leitura tem seu status alterado automaticamente para "Abandonado" e é colocado na tela inicial na seção "Esqueceu? Leia mais tarde", a qual mostra de forma de forma decrescente colocando as obras mais necessitadas de atenção na primeira linha. Dessa forma, o usuário visualiza e retoma a leitura de obras esquecidas a muito tempo.
+    - O projeto tem implementado um sistema para acompanhamento de inatividade das leituras cadastradas para ajudar o usuário a lembrar de obras esquecidas ou que deixou de acompanhar;
+    - O sistema sistema utiliza a data da última verificação de cada livro ou fanfic e a compara com a data atual usando DateTime.now(). 
+    - Quando uma leitura com status "Em andamento" permanece por aproximadamente seis dias sem atualização, o sistema envia uma notificação lembrando o usuário de retomar a leitura;
+    - Ao atingir sete dias ou mais sem atualização, o status da leitura é alterado automaticamente para "Abandonado". A obra também passa a ser exibida na seção "Esqueceu? Leia mais tarde", a qual serve para organizar as obras por tempo de inatividade, dando prioridade àquelas que estão há mais tempo sem atualização;
+    
   
 ## 14. Limitações conhecidas;
 - O projeto utiliza armazenamento local, por conta disso, não existe sincronização automática entre diferentes dispositivos;
 - Inicialmente, a ideia de importação automática de informações de livros e fanfics através de sites externos, porém, houve a dificuldade em relação a obtenção e ao processamento dessas informações, além de limitações do acesso a determinados sites;
-- Mais formas para filtragem na localização das obras que deseja na aba de leituras está nos planos futuros da aplicação, por enquanto foi implementado apenas busca por: Títulos, Autores e Categorias. (ex.: Fantasia, Mistério, Ficção)
-  15. Link do vídeo: 
+- Mais formas para filtragem na localização das obras que deseja na aba de leituras está nos planos futuros da aplicação, por enquanto foi implementado apenas busca por: Títulos, Autores e Categorias. (ex.: Fantasia, Mistério, Ficção);
+- A verificação dos períodos de inatividade para reconhecimento que uma obra foi esquecida ocorre durante a execução da aplicação, quando os dados são carregados. Portanto, o sistema não realiza verificações diárias em segundo plano com a aplicação fechada;
+- O sistema de notificações além de depender da permissão concedida pelo usuário ao navegador, precisa ter compatibilidade com as notificações Web;
+- As notificações não são agendadas para horários específicos. Elas são geradas quando a aplicação faz as verificações ou identifica uma alteração no progresso de alguma leitura.
+
+## 15. Link do vídeo: 
 
 
 CASO ALGUM PROBLEMA USE E REPORTE O RESULTADO DE VOLTA: flutter analyze
