@@ -1,13 +1,13 @@
 # biblioteca-pessoal
-Trabalho Final – Aplicação Mobile com Flutter Este projeto consiste em uma aplicação mobile desenvolvida utilizando Flutter e Dart com os conceitos trabalhados em aula e recursos da biblioteca Flutter e banco de dados Hive. O projeto envolve o registro do que está lendo, mantendo uma organização para não esquecer alguma leitura por lembretes.
+Trabalho Final – Aplicação desenvolvida com Flutter Este projeto consiste em uma aplicação mobile desenvolvida utilizando Flutter e Dart com os conceitos trabalhados em aula e recursos da biblioteca Flutter e banco de dados Hive. O projeto envolve o registro do que está lendo, mantendo uma organização para não esquecer alguma leitura por lembretes.
 ------------------------
-1. Nome do projeto: Estante Particular (biblioteca pessoal);
+## 1. Nome do projeto: Estante Particular (biblioteca pessoal);
    
-2. Problema, público-alvo e objetivo: A ideia do desenvolvimento do projeto surgiu da dificuldade de organizar e acompanhar minhas leituras pessoais, pois perdia marca páginas, perdendo o progresso em livros e mangás ou perdendo links de leituras virtuais armazenados em anotações. A Estante Particular permite reunir diversos tipos de leituras  em um único lugar, oferecendo a possibilidade de cadastro, consulta, edição e exclusão de leituras, além de acompanhar o progresso das leituras e visualizar estatísticas sobre os cadastros. Dessa forma, o projeto busca ajudar leitores que desejam catalogar suas leituras pessoais, tanto físicas quanto digitais. 
+## 2. Problema, público-alvo e objetivo: A ideia do desenvolvimento do projeto surgiu da dificuldade de organizar e acompanhar minhas leituras pessoais, pois perdia marca páginas, perdendo o progresso em livros e mangás ou perdendo links de leituras virtuais armazenados em anotações. A Estante Particular permite reunir diversos tipos de leituras  em um único lugar, oferecendo a possibilidade de cadastro, consulta, edição e exclusão de leituras, além de acompanhar o progresso das leituras e visualizar estatísticas sobre os cadastros. Dessa forma, o projeto busca ajudar leitores que desejam catalogar suas leituras pessoais, tanto físicas quanto digitais. 
    
-3. Nomes dos integrantes: Gabriela de Lima Vieira
+## 3. Nomes dos integrantes: Gabriela de Lima Vieira
   
-4. Funcionalidades implementadas
+## 4. Funcionalidades implementadas
 - Cadastro, edição e exclusão de livros e fanfics;
 - Listagem separada de livros e fanfics;
 - Pesquisa e filtragem das leituras por título, autor e categoria;
@@ -18,7 +18,7 @@ Trabalho Final – Aplicação Mobile com Flutter Este projeto consiste em uma a
 - Identificação automática de leituras abandonadas: leituras que permanecem 1 semana ou mais sem verificação são alteradas para "Abandonado";
 
   
-5. Tecnologias e pacotes utilizados;
+## 5. Tecnologias e pacotes utilizados;
 - Flutter: desenvolvimento de interface;
 - Dart: linguagem de programação;
 - Material UI (material_ui)(versão: 1.1.0): componentes de interface utilizados pelo projeto (foi feito mudança de material3 para material_ui);
@@ -27,7 +27,7 @@ Trabalho Final – Aplicação Mobile com Flutter Este projeto consiste em uma a
 - URL Launcher (url_launcher)(versão: 6.3.3): abrir links externos (usado para fanfics);
 - Notificações locais (flutter_local_notifications)(versão: 23.0.4): notificações locais de aviso de leituras abandonadas.
 
-6. Estrutura do projeto;
+## 6. Estrutura do projeto;
 ``````
   lib/
     main.dart
@@ -47,6 +47,7 @@ Trabalho Final – Aplicação Mobile com Flutter Este projeto consiste em uma a
          banco_dados.dart
          fanfic_service.dart
          livro_service.dart
+         notificacao_service.dart
     widgets/
          item_fanfic.dart
          item_livro.dart
@@ -54,7 +55,7 @@ Trabalho Final – Aplicação Mobile com Flutter Este projeto consiste em uma a
          lista_livros.dart
          tags.dart
 ``````````    
-8. Versão do Flutter, plataforma e instruções de execução;
+## 7. Versão do Flutter, plataforma e instruções de execução;
 - Versão do Flutter: Flutter 3.50.0 
 - Versão do Dart: Dart 3.14.0
 - Plataforma: Windows (desktop), Chrome(web), Edge(web)
@@ -63,20 +64,21 @@ Trabalho Final – Aplicação Mobile com Flutter Este projeto consiste em uma a
 7.2. Instale o Flutter;
 7.3. Baixe o repositório OU clone o repositório (git clone https://github.com/GDLV283/biblioteca-pessoal)
 7.4. Instale as dependências: flutter pub get
-7.5.1 Execute o projeto no dispositivo ou emulador disponível: flutter run OU flutter run -d chrome (executar no navegador Chrome)
-  7.5.2 O projeto como utiliza Hive CE, para utilizar uma porta/port específica no Flutter Web: flutter run -d chrome --web-port [NUMERO DA PORTA QUE DESEJA] (ex.:  flutter run -d chrome --web-port 5000 )
-Obs.: recomenda-se usar a mesma porta durante os testes no navegador, pois o armazenamento local dos dados do navegador é associado à origem do projeto.
+7.5 Execute o projeto no dispositivo ou emulador disponível: flutter run 
+  7.5.1 O projeto como utiliza Hive CE, para utilizar uma porta/port específica no Flutter Web: flutter run -d chrome --web-port [NUMERO DA PORTA QUE DESEJA] (ex.:  flutter run -d chrome --web-port 5000 )
+  7.5.2 Para executar diretamente no Chrome: flutter run -d chrome
+Obs.: recomenda-se usar o mesmo navegador, perfil e endereço durante os testes, pois os dados persistidos no Hive CE para web dependem do armazenamento local do navegador é associado. 
 
-8. Alternativa de acesso a dados escolhida: O projeto utiliza persistência local por meio do Hive CE. Dessa forma, as operações principais do projeto não dependem de uma API REST ou de conexão com a internet.
+## 8. Alternativa de acesso a dados escolhida: O projeto utiliza persistência local por meio do Hive CE. Dessa forma, as operações principais do projeto não dependem de uma API REST ou de conexão com a internet.
 
-9. Informações sobre a persistência ou API utilizada;
+## 9. Informações sobre a persistência ou API utilizada;
 - A aplicação utiliza o sistema de Boxes (caixas) do Hive CE para armazenar os dados de livros e fanfics. Dessa forma, todos os dados são armazenados localmente e permanecem disponíveis após o encerramento e reabertura do projeto, desde que o armazenamento local não seja apagado pelo usuário ou pelo sistema;
 - As operações de cadastro, consulta, edição e exclusão são feitas por serviços específicos para livros e fanfics, mantendo a lógica de armazenamento separada dos componentes visuais.
 
-10. Credenciais de demonstração, quando necessárias;
+## 10. Credenciais de demonstração, quando necessárias;
 - O projeto não possui sistema autenticação de usuário e nem armazenamento de dados pessoais do mesmo. A implementação desse sistema poderá ser considerada para futuras versões.
 
-11. Prints das principais telas;
+## 11. Prints das principais telas;
   11.1 Tela Inicial
 <img width="915" height="951" alt="image" src="https://github.com/user-attachments/assets/f62946e4-4f54-47f6-b22b-1532f89b15e7" />
 <img width="934" height="954" alt="image" src="https://github.com/user-attachments/assets/1c30d329-cdba-4098-8e92-1c2293c716d1" />
@@ -106,14 +108,18 @@ Obs.: recomenda-se usar a mesma porta durante os testes no navegador, pois o arm
   <img width="934" height="962" alt="image" src="https://github.com/user-attachments/assets/a6999421-78d8-4850-b8d7-b9d4506bc92d" />
 
   
-12. Diagrama de fluxo de telas;
-13. Recurso adicional: finalidade, funcionamento e referências utilizadas;
-    13.1 Notificações locais
-    13.2 Sistema de lembretes e identificação automática de leituras abandonadas
+## 12. Diagrama de fluxo de telas;
+![Fluxo de telas]<img width="1920" height="1080" alt="Diagrama - Prog de Disp  Móveis" src="https://github.com/user-attachments/assets/306b1d25-82b5-40a0-a0b2-bc73b4c2cfad" />
+
+   
+## 13. Recurso adicional: finalidade, funcionamento e referências utilizadas;
+   13.1 Notificações locais
+    - O projeto utiliza o pacote flutter_local_notifications para a implementação de notificações.
+   13.2 Sistema de lembretes e identificação automática de leituras abandonadas
     - O projeto tem implementado um sistema para acompanhamento de inatividade das leituras cadastradas para ajudar o usuário a lembrar de obras esquecidas ou que parou de acompanhar.
     - Utiliza DateTime.now() como comparação de data de ultima verificação de cada livro ou fanfic com a data atual. Ex.: uma leitura de um livro com o status de "Em andamento" (está na página 23/240) que está por sete dias ou mais sem atualização de progresso de leitura tem seu status alterado automaticamente para "Abandonado" e é colocado na tela inicial na seção "Esqueceu? Leia mais tarde", a qual mostra de forma de forma decrescente colocando as obras mais necessitadas de atenção na primeira linha. Dessa forma, o usuário visualiza e retoma a leitura de obras esquecidas a muito tempo.
   
-15. Limitações conhecidas;
+## 14. Limitações conhecidas;
 - O projeto utiliza armazenamento local, por conta disso, não existe sincronização automática entre diferentes dispositivos;
 - Inicialmente, a ideia de importação automática de informações de livros e fanfics através de sites externos, porém, houve a dificuldade em relação a obtenção e ao processamento dessas informações, além de limitações do acesso a determinados sites;
 - Mais formas para filtragem na localização das obras que deseja na aba de leituras está nos planos futuros da aplicação, por enquanto foi implementado apenas busca por: Títulos, Autores e Categorias. (ex.: Fantasia, Mistério, Ficção)
