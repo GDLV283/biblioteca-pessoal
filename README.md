@@ -62,12 +62,19 @@ Trabalho Final – Aplicação desenvolvida com Flutter Este projeto consiste em
 - Versão do Dart: Dart 3.14.0
 - Plataforma: Windows (desktop), Chrome(web), Edge(web)
 - Instruções de execução:
+  
 7.1. Instale Visual Studio Code e o configure;
+
 7.2. Instale o Flutter;
+
 7.3. Baixe o repositório OU clone o repositório (git clone https://github.com/GDLV283/biblioteca-pessoal)
+
 7.4. Instale as dependências: flutter pub get
+
 7.5 Execute o projeto no dispositivo ou emulador disponível: flutter run 
+
   7.5.1 O projeto como utiliza Hive CE, para utilizar uma porta específica no Flutter Web: flutter run -d chrome --web-port [NUMERO DA PORTA QUE DESEJA] (ex.:  flutter run -d chrome --web-port 5000 )
+  
   7.5.2 Para executar diretamente no Chrome: flutter run -d chrome
 Obs.: recomenda-se usar o mesmo navegador, perfil e endereço durante os testes, pois os dados persistidos no Hive CE para web dependem do armazenamento local do navegador é associado. 
 
