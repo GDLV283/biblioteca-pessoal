@@ -154,7 +154,7 @@ Obs.²: recomenda-se usar o mesmo navegador, perfil e endereço durante os teste
 - As notificações não são agendadas para horários específicos. Elas são geradas quando a aplicação faz as verificações ou identifica uma alteração no progresso de alguma leitura.
 
 ## 15. Link do vídeo: 
-
+ https://youtu.be/EztTCKmFLVU
 
 CASO ALGUM PROBLEMA USE E REPORTE O RESULTADO DE VOLTA: flutter analyze
 ----------------------------------
